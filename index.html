@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="https://app.tryknotted.ai/favicon.png?v=3" type="image/png">
+    <link rel="apple-touch-icon" href="https://app.tryknotted.ai/favicon.png?v=3">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://app.tryknotted.ai/favicon.png?v=3">
+    <meta property="og:image:secure_url" content="https://app.tryknotted.ai/favicon.png?v=3">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://app.tryknotted.ai/favicon.png?v=3">
+<!-- LOUPA_CONSENT_START -->
+<style data-loupa-cc>
+#loupa-cc,#loupa-cc *{box-sizing:border-box!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+#loupa-cc{position:fixed!important;z-index:2147483646!important;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff!important;color:#111!important;border:1px solid #111!important;border-radius:12px!important;padding:18px!important;box-shadow:0 8px 30px rgba(0,0,0,.18)!important;font-size:14px!important;line-height:1.45!important;text-align:left!important}
+#loupa-cc h2{margin:0 0 6px!important;font-size:16px!important;font-weight:600!important;color:#111!important;line-height:1.3!important}
+#loupa-cc p{margin:0 0 14px!important;color:#333!important;font-size:13px!important}
+#loupa-cc .lcc-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+#loupa-cc button.lcc-btn{flex:1 1 140px!important;min-height:42px!important;padding:10px 14px!important;border-radius:8px!important;border:1px solid #111!important;font-size:14px!important;font-weight:600!important;cursor:pointer!important;background:#fff!important;color:#111!important;margin:0!important;box-shadow:none!important;text-decoration:none!important}
+#loupa-cc button.lcc-btn.lcc-dark{background:#111!important;color:#fff!important}
+#loupa-cc button.lcc-btn:focus-visible,#loupa-cc button.lcc-sw:focus-visible{outline:2px solid #111!important;outline-offset:2px!important}
+#loupa-cc .lcc-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 0!important;border-top:1px solid #e5e5e5!important}
+#loupa-cc .lcc-item strong{display:block!important;font-size:14px!important;color:#111!important}
+#loupa-cc .lcc-item span{display:block!important;font-size:12px!important;color:#555!important}
+#loupa-cc button.lcc-sw{flex:none!important;position:relative!important;width:44px!important;height:26px!important;border-radius:13px!important;border:1px solid #111!important;background:#fff!important;cursor:pointer!important;padding:0!important;margin:0!important}
+#loupa-cc button.lcc-sw::after{content:""!important;position:absolute!important;top:3px!important;left:3px!important;width:18px!important;height:18px!important;border-radius:50%!important;background:#111!important;transition:left .15s!important}
+#loupa-cc button.lcc-sw[aria-checked="true"]{background:#111!important}
+#loupa-cc button.lcc-sw[aria-checked="true"]::after{left:21px!important;background:#fff!important}
+#loupa-cc button.lcc-sw[disabled]{opacity:.55!important;cursor:not-allowed!important}
+#loupa-cc-overlay{position:fixed!important;inset:0!important;z-index:2147483645!important;background:rgba(0,0,0,.45)!important}
+#loupa-cc.lcc-modal{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;max-height:calc(100vh - 32px)!important;overflow:auto!important}
+button[data-loupa-cookie-settings]{background:none!important;border:0!important;padding:0!important;margin:0!important;font:inherit!important;color:inherit!important;opacity:.75;cursor:pointer!important;text-decoration:none}
+button[data-loupa-cookie-settings]:hover{opacity:1;text-decoration:underline}
+</style>
+<script data-loupa-cc>
+(function(){
+  var SITE="fe06e7d3-3969-4694-ae53-ac78ad7cf3e3", VERSION=1, KEY='loupa_consent_'+SITE;
+  var state=null, ran={analytics:false,marketing:false}, subs={analytics:[],marketing:[]};
+  try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&raw.v===VERSION)state=raw;}catch(e){}
+  function allowed(c){return !!(state&&state[c]===true);}
+  function gtag(){window.dataLayer=window.dataLayer||[];window.dataLayer.push(arguments);}
+  function googleConsent(mode){
+    gtag('consent',mode,{analytics_storage:allowed('analytics')?'granted':'denied',ad_storage:allowed('marketing')?'granted':'denied',ad_user_data:allowed('marketing')?'granted':'denied',ad_personalization:allowed('marketing')?'granted':'denied'});
+    if(!allowed('marketing')){gtag('set','allow_google_signals',false);gtag('set','allow_ad_personalization_signals',false);}
+  }
+  googleConsent('default');
+  function activate(c){
+    if(!allowed(c)||ran[c])return; ran[c]=true;
+    if(c==='marketing')googleConsent('update');
+    var list=document.querySelectorAll('script[type="text/plain"][data-loupa-consent="'+c+'"]');
+    for(var i=0;i<list.length;i++){var old=list[i],s=document.createElement('script');
+      for(var j=0;j<old.attributes.length;j++){var a=old.attributes[j];if(a.name!=='type'&&a.name!=='data-loupa-consent')s.setAttribute(a.name,a.value);}
+      s.setAttribute('data-loupa-consent-ran',c);
+      if(!old.src)s.text=old.text;
+      old.parentNode.replaceChild(s,old);}
+    var fns=subs[c];for(var k=0;k<fns.length;k++){try{fns[k]();}catch(e){}}
+  }
+  function blockDispatch(c){
+    var noop=function(){};
+    if(c==='marketing'){
+      try{if(window.fbq){window.fbq('consent','revoke');}}catch(e){}
+      try{if(window.ttq&&window.ttq.revokeConsent)window.ttq.revokeConsent();}catch(e){}
+      ['fbq','_fbq','pintrk','ttq'].forEach(function(n){try{window[n]=noop;}catch(e){}});
+    }
+    if(c==='analytics'){try{localStorage.removeItem('loupa_vid');sessionStorage.removeItem('loupa_vid_s');}catch(e){}}
+    googleConsent('update');
+  }
+  function save(next){
+    var prev=state; state={v:VERSION,necessary:true,analytics:!!next.analytics,marketing:!!next.marketing,ts:new Date().toISOString()};
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+    var withdrawn=prev&&((prev.analytics&&!state.analytics)||(prev.marketing&&!state.marketing));
+    if(withdrawn){
+      if(prev.analytics&&!state.analytics)blockDispatch('analytics');
+      if(prev.marketing&&!state.marketing)blockDispatch('marketing');
+      if(ran.analytics||ran.marketing){location.reload();return;}
+    }
+    activate('analytics');activate('marketing');
+  }
+  window.LoupaConsent={version:VERSION,allowed:allowed,
+    on:function(c,fn){if(!subs[c])return;subs[c].push(fn);if(ran[c]){try{fn();}catch(e){}}},
+    open:function(){openPrefs();}};
+
+  var box=null,overlay=null,lastFocus=null;
+  function close(){if(box){box.remove();box=null;}if(overlay){overlay.remove();overlay=null;}document.removeEventListener('keydown',onKey,true);if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}}
+  function onKey(e){if(e.key==='Escape'&&box&&box.classList.contains('lcc-modal')){e.preventDefault();close();if(!state)showBanner();}
+    if(e.key==='Tab'&&box&&box.classList.contains('lcc-modal')){var f=box.querySelectorAll('button:not([disabled])');if(!f.length)return;var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}}
+  function el(html){var d=document.createElement('div');d.id='loupa-cc';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','loupa-cc-t');d.innerHTML=html;return d;}
+  function showBanner(){
+    close();
+    box=el('<h2 id="loupa-cc-t">We value your privacy</h2><p>We use necessary cookies to run this store. With your permission we also use analytics and marketing cookies to understand visits and show relevant ads.</p><div class="lcc-row"><button type="button" class="lcc-btn lcc-dark" data-a="all">Accept All</button><button type="button" class="lcc-btn lcc-dark" data-a="none">Reject All</button><button type="button" class="lcc-btn" data-a="prefs">Manage Preferences</button></div>');
+    box.setAttribute('aria-modal','false');
+    box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a');
+      if(a==='all'){close();save({analytics:true,marketing:true});}else if(a==='none'){close();save({analytics:false,marketing:false});}else if(a==='prefs'){openPrefs();}});
+    document.body.appendChild(box);
+  }
+  function sw(id,label,desc,on,locked){return '<div class="lcc-item"><div><strong id="'+id+'-l">'+label+'</strong><span>'+desc+'</span></div><button type="button" class="lcc-sw" role="switch" aria-labelledby="'+id+'-l" data-c="'+id+'" aria-checked="'+(on?'true':'false')+'"'+(locked?' disabled':'')+'></button></div>';}
+  function openPrefs(){
+    var focusBefore=document.activeElement; close(); lastFocus=focusBefore;
+    overlay=document.createElement('div');overlay.id='loupa-cc-overlay';document.body.appendChild(overlay);
+    box=el('<h2 id="loupa-cc-t">Cookie preferences</h2><p>Choose which cookies this store may use. You can change this anytime via Cookie Settings in the footer.</p>'
+      +sw('necessary','Necessary','Required for the store, cart and checkout to work.',true,true)
+      +sw('analytics','Analytics','Helps us understand how visitors use this store.',allowed('analytics'),false)
+      +sw('marketing','Marketing','Used by advertising partners to measure and personalize ads.',allowed('marketing'),false)
+      +'<div class="lcc-row" style="margin-top:14px"><button type="button" class="lcc-btn" data-a="none">Reject All</button><button type="button" class="lcc-btn lcc-dark" data-a="save">Save preferences</button></div>');
+    box.classList.add('lcc-modal');box.setAttribute('aria-modal','true');
+    box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      if(b.classList.contains('lcc-sw')){if(!b.disabled)b.setAttribute('aria-checked',b.getAttribute('aria-checked')==='true'?'false':'true');return;}
+      var a=b.getAttribute('data-a');
+      if(a==='none'){close();save({analytics:false,marketing:false});}
+      if(a==='save'){var g=function(c){var s=box.querySelector('[data-c="'+c+'"]');return s&&s.getAttribute('aria-checked')==='true';};var n={analytics:g('analytics'),marketing:g('marketing')};close();save(n);}});
+    overlay.addEventListener('click',function(){close();if(!state)showBanner();});
+    document.body.appendChild(box);document.addEventListener('keydown',onKey,true);
+    var first=box.querySelector('button:not([disabled])');if(first)first.focus();
+  }
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-loupa-cookie-settings]'):null;if(t){e.preventDefault();openPrefs();}},true);
+  function boot(){activate('analytics');activate('marketing');if(!state)showBanner();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<!-- LOUPA_CONSENT_END -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>By Wednesday, Our Grocery Money Was Gone. Every Single Week.</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://nyrslifytgbluamxpqzq.supabase.co">
+<link rel="stylesheet" href="https://nyrslifytgbluamxpqzq.supabase.co/functions/v1/fonts/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --primary:#F7F3EE;
+  --secondary:#A0974F;
+  --ink:#000000;
+  --body:#1a1a1a;
+  --muted:#5f5f5f;
+  --hair:rgba(0,0,0,0.08);
+  --tint-olive:rgba(160,151,79,0.10);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#FFFFFF;
+  color:var(--body);
+  font-size:18px;
+  line-height:1.75;
+  padding-bottom:96px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);}
+h1{font-size:clamp(1.75rem,4vw,2.65rem)!important;font-weight:800!important;line-height:1.15!important;margin-bottom:16px!important;letter-spacing:-0.01em;}
+h2{font-size:clamp(1.625rem,3.4vw,2.125rem)!important;font-weight:700!important;line-height:1.2!important;margin-bottom:18px!important;letter-spacing:-0.005em;}
+h3{font-size:1.375rem!important;font-weight:700!important;line-height:1.25!important;margin-bottom:12px!important;}
+.card h3,.voice h3,.row-item h3,.tl-step h3,.feature h3{font-size:1.15rem!important;margin-bottom:6px!important;}
+p{margin-bottom:1.4em;}
+p:last-child{margin-bottom:0;}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--secondary);outline-offset:3px;border-radius:8px;}
+
+.wrap{max-width:680px;margin:0 auto;padding:0 20px;}
+.wide{max-width:920px;margin:0 auto;padding:0 20px;}
+.section{margin-top:64px;scroll-margin-top:24px;}
+@media (max-width:767px){.section{margin-top:46px;}}
+
+/* Disclosure */
+.disclosure{background:#fafafa;border-bottom:1px solid var(--hair);font-size:12px;color:var(--muted);text-align:center;padding:6px 12px;letter-spacing:0.06em;text-transform:uppercase;}
+
+/* Eyebrow */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink);margin-bottom:12px;}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--secondary);flex-shrink:0;}
+
+/* Header */
+.dek{font-size:20px;line-height:1.55;color:#333;margin-bottom:24px;}
+.meta{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--hair);font-size:15px;color:var(--muted);flex-wrap:wrap;}
+.avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;aspect-ratio:1;background:var(--primary);display:inline-flex;}
+.avatar img,.avatar-sm img{width:100%;height:100%;object-fit:cover;}
+.avatar-sm{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;aspect-ratio:1;background:var(--primary);display:inline-flex;}
+.meta strong{color:var(--ink);font-weight:600;}
+.dot{width:4px;height:4px;border-radius:50%;background:#bbb;flex-shrink:0;}
+
+/* Images */
+figure{margin:40px 0 24px;}
+.img169{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:var(--primary);}
+.img11{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block;background:#fff;}
+figcaption{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5;text-align:left;}
+
+/* Tinted boxes */
+.tint{background:var(--primary);border-radius:20px;padding:24px;}
+.tint-olive{background:var(--tint-olive);border-radius:20px;padding:24px;}
+
+/* TOC */
+.toc-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;color:var(--ink);}
+.toc-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;list-style:none;padding:0;margin:0;}
+.toc-list a{display:flex;gap:10px;align-items:baseline;padding:6px 0;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.4;}
+.toc-list a span.num{color:var(--secondary);font-weight:700;font-size:14px;min-width:22px;}
+.toc-list a:hover span.t{text-decoration:underline;text-decoration-color:var(--secondary);text-underline-offset:3px;}
+@media (max-width:767px){.toc-list{grid-template-columns:1fr;}}
+
+/* Recognition rows */
+.rec-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(0,0,0,0.08);}
+.rec-row:first-of-type{border-top:none;padding-top:4px;}
+.rec-row p{margin:0;font-size:17px;line-height:1.6;}
+.icon-circle{width:32px;height:32px;border-radius:50%;flex-shrink:0;aspect-ratio:1;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(160,151,79,0.45);margin-top:2px;}
+
+/* Failed attempts */
+.row-item{display:flex;gap:16px;align-items:flex-start;padding:22px 0;border-top:1px solid var(--hair);}
+.row-item:last-child{border-bottom:1px solid var(--hair);}
+.row-item p{margin:0;font-size:17px;line-height:1.65;}
+.badge{width:36px;height:36px;border-radius:50%;flex-shrink:0;aspect-ratio:1;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);color:#FFFFFF;font-weight:700;font-size:15px;}
+.tag{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:2px;}
+
+/* Pull quote */
+.pullquote{margin:40px 0;padding:28px 8px;border-top:1px solid rgba(0,0,0,0.15);border-bottom:1px solid rgba(0,0,0,0.15);text-align:center;}
+.pullquote blockquote{font-size:clamp(1.35rem,2.8vw,1.65rem);font-style:italic;line-height:1.45;color:var(--ink);font-weight:500;}
+.pullquote cite{display:block;margin-top:14px;font-size:14px;font-style:normal;color:var(--muted);}
+
+/* Inline mention */
+.mention{border:1px solid var(--hair);border-radius:16px;padding:20px;margin:32px 0;background:#fff;}
+.mention .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;}
+.mention .nm{font-weight:700;font-size:18px;color:var(--ink);margin-bottom:4px;}
+.mention p{font-size:16px;margin-bottom:10px;}
+.textlink{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--secondary);text-decoration-thickness:2px;text-underline-offset:4px;font-size:16px;}
+.textlink:hover{text-decoration-color:var(--ink);}
+
+/* Feature cards */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;}
+.feature{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:20px;display:flex;flex-direction:column;height:100%;}
+.feature .badge{width:34px;height:34px;font-size:14px;margin-bottom:12px;}
+.feature p{font-size:15.5px;line-height:1.6;margin:0;color:#333;}
+@media (max-width:767px){.features{grid-template-columns:1fr;gap:12px;}}
+
+/* Timeline */
+.timeline{position:relative;margin-top:28px;}
+.tl-step{position:relative;display:flex;gap:18px;padding-bottom:30px;}
+.tl-step:last-child{padding-bottom:0;}
+.tl-step::before{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:rgba(160,151,79,0.35);}
+.tl-step:last-child::before{display:none;}
+.tl-step .badge{width:40px;height:40px;font-size:15px;}
+.tl-step p{font-size:17px;}
+
+/* Comparison table */
+.tablewrap{overflow-x:auto;margin-top:24px;border:1px solid var(--hair);border-radius:16px;}
+table.compare{width:100%;border-collapse:collapse;min-width:460px;font-size:16px;}
+.compare th,.compare td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);line-height:1.5;}
+.compare tr:last-child td{border-bottom:none;}
+.compare th{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;color:var(--ink);background:#fafafa;}
+.compare .win{background:var(--primary);}
+.compare td:first-child{font-weight:600;color:var(--ink);min-width:110px;}
+.cell{display:flex;gap:8px;align-items:flex-start;}
+.cell svg{flex-shrink:0;margin-top:3px;}
+@media (max-width:767px){
+  table.compare{font-size:14px;min-width:420px;}
+  .compare th,.compare td{padding:10px 10px;}
+  .compare td{min-width:120px;}
+}
+
+/* Voices */
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+.voice{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;}
+.voice q{display:block;font-size:16px;line-height:1.65;color:var(--body);margin-bottom:16px;quotes:"\201C" "\201D";}
+.voice .who{display:flex;align-items:center;gap:10px;font-size:14px;}
+.voice .who strong{color:var(--ink);display:block;font-weight:600;}
+.voice .who span{color:var(--muted);}
+@media (max-width:767px){.voices{grid-template-columns:1fr;gap:12px;}}
+
+/* Offer */
+.offer{background:var(--primary);border-radius:24px;padding:32px;display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:center;}
+.offer h2{margin-bottom:10px!important;}
+.stars{display:flex;align-items:center;gap:8px;margin-bottom:18px;font-size:14px;color:var(--muted);}
+.stars .s{display:flex;gap:2px;}
+.benefits{list-style:none;padding:0;margin:0 0 18px;}
+.benefits li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;}
+.benefits li strong{display:block;color:var(--ink);font-weight:600;font-size:16.5px;line-height:1.4;}
+.benefits li span{font-size:15px;color:#444;line-height:1.5;}
+.check{width:26px;height:26px;border-radius:50%;flex-shrink:0;aspect-ratio:1;display:inline-flex;align-items:center;justify-content:center;background:var(--secondary);margin-top:1px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.chip{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid rgba(160,151,79,0.4);color:var(--ink);}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px;}
+@media (max-width:767px){.offer{grid-template-columns:1fr;padding:20px;gap:22px;}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border-radius:12px;font-weight:700;font-size:17px;background:var(--primary);color:var(--ink);border:2px solid var(--secondary);text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,0.06);transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;}
+.btn:hover{filter:brightness(0.96);transform:translateY(-1px);box-shadow:0 6px 22px rgba(0,0,0,0.09);}
+.btn-full{width:100%;}
+.btn-white{background:#FFFFFF;}
+@media (max-width:767px){.btn-cta{width:100%;}}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--hair);}
+.faq details:first-child{border-top:1px solid var(--hair);}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;font-size:18px;color:var(--ink);line-height:1.4;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary svg{flex-shrink:0;transition:transform .2s ease;}
+.faq details[open] summary svg{transform:rotate(180deg);}
+.faq .ans{padding:0 0 20px;font-size:17px;color:#333;}
+
+/* Banner */
+.banner{background:var(--primary);padding:64px 20px;text-align:center;margin-top:64px;}
+.banner p{max-width:560px;margin:0 auto 26px;font-size:18px;}
+
+/* Footer */
+footer{padding:40px 20px 24px;font-size:14px;color:var(--muted);line-height:1.6;}
+footer p{margin-bottom:12px;}
+
+/* Sticky */
+[data-loupa-sticky-bar]{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#FFFFFF;border-top:1px solid var(--hair);box-shadow:0 -4px 24px rgba(0,0,0,0.06);}
+.sticky-inner{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.sticky-text{min-width:0;}
+.sticky-name{font-weight:700;color:var(--ink);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sticky-line{font-size:14px;color:var(--muted);}
+.sticky-inner .btn{padding:12px 22px;font-size:15px;flex-shrink:0;}
+@media (max-width:767px){.sticky-line{display:none;}.sticky-inner{gap:12px;}.sticky-inner .btn{padding:11px 16px;}}
+
+/* Motion */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="disclosure">Advertisement</div>
+
+<!-- HEADER -->
+<header class="wrap" style="margin-top:40px;">
+  <div class="eyebrow">Family Money &middot; A Parent's Story</div>
+  <h1 class="text-[28px] md:text-[42px] font-extrabold leading-tight">By Wednesday, Our Grocery Money Was Gone. Every Single Week.</h1>
+  <p class="dek">I'm a mom of three who used to dread Sunday nights. This is the honest story of everything that didn't work, the one thing that finally did, and why our kitchen feels calm again.</p>
+  <div class="meta">
+    <span class="avatar"><img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/author-avatar_1798282379957.jpg" alt="Portrait of Dana Whitfield"></span>
+    <strong>Dana Whitfield</strong>
+    <span class="dot"></span>
+    <time datetime="2026-12-26">December 26, 2026</time>
+    <span class="dot"></span>
+    <span>11 min read</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="wide" style="margin-top:32px;">
+  <figure style="margin-top:0;">
+    <img class="img169" src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/hero-sunday-night_1798282379957.png" alt="A quiet kitchen table late on a Sunday night with a phone lying face-down beside a mug of tea">
+    <figcaption>Sunday, 9:40 p.m. The phone stayed face-down for a long time on nights like this.</figcaption>
+  </figure>
+</div>
+
+<!-- TOC -->
+<nav class="wrap" style="margin-top:32px;" aria-label="Contents" data-loupa-ignore>
+  <div class="tint">
+    <div class="toc-label">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+      Contents
+    </div>
+    <ol class="toc-list">
+      <li><a href="#before"><span class="num">01</span><span class="t">The Sunday-night dread</span></a></li>
+      <li><a href="#tried"><span class="num">02</span><span class="t">Everything I tried first</span></a></li>
+      <li><a href="#lowpoint"><span class="num">03</span><span class="t">The night at self-checkout</span></a></li>
+      <li><a href="#discovery"><span class="num">04</span><span class="t">What I'd been missing</span></a></li>
+      <li><a href="#routine"><span class="num">05</span><span class="t">How our week runs now</span></a></li>
+      <li><a href="#results"><span class="num">06</span><span class="t">Eight weeks later</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+<!-- HOOK -->
+<section id="before" class="wrap section">
+  <div class="eyebrow">Chapter One</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">The Phone I Didn't Want to Turn Over</h2>
+  <p>It's 9:40 on a Sunday night. The kids are finally asleep, the dishwasher is humming, and I'm sitting at the kitchen table with my phone face-down next to me.</p>
+  <p>I know what's in there. I just don't want to look.</p>
+  <p>Last Sunday I promised myself this week would be different. I'd shop smarter. Cook more. Skip the drive-thru. And by Wednesday afternoon, the grocery money was gone. Again.</p>
+  <p>My husband Marcus and I both work. Together we land squarely in that middle zone where you're not struggling enough for anyone to worry about you, but not comfortable enough to stop doing math in the cereal aisle. Our paychecks haven't really moved in a while. The price of everything in my cart has.</p>
+  <p>If you've ever opened your banking app with one eye closed, this story is for you. Not because I found a magic trick. Because I spent a long time getting this wrong, and I finally figured out <em>why</em>.</p>
+</section>
+
+<!-- RECOGNITION -->
+<section class="wrap section">
+  <div class="tint-olive">
+    <div class="eyebrow">Maybe you know this too</div>
+    <h2 class="text-[24px] md:text-[30px] font-bold leading-tight" style="font-size:clamp(1.5rem,3vw,1.875rem)!important;">Does Any of This Sound Like Your Week?</h2>
+    <div class="rec-row">
+      <span class="icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/></svg></span>
+      <p>You leave the store with a full cart, and by Thursday somebody is still standing at the open fridge announcing there's "nothing to eat."</p>
+    </div>
+    <div class="rec-row">
+      <span class="icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+      <p>You quietly move money out of the gas or utilities budget to cover "one more quick trip," and hope nobody notices.</p>
+    </div>
+    <div class="rec-row">
+      <span class="icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg></span>
+      <p>You've bought the same jar of cumin three times because you honestly didn't know there was already one in the back of the cabinet.</p>
+    </div>
+    <div class="rec-row">
+      <span class="icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+      <p>Every Sunday you start meal planning on a blank page, get three dinners in, and give up because you're too tired to think of a fourth.</p>
+    </div>
+    <div class="rec-row">
+      <span class="icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <p>Money talks with your partner start calm and end with one of you leaving the room.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGITATION -->
+<section class="wrap section">
+  <div class="eyebrow">The part nobody sees</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">It Wasn't Just Money. It Was How I Felt About Myself.</h2>
+  <p>Here's what I didn't say out loud back then: feeding my kids felt like the one job I should be able to do. Not perfectly. Just reliably.</p>
+  <p>And every week, I'd fail at it a little bit. Not dramatically. Quietly. A Tuesday drive-thru because the fridge was full of ingredients that didn't add up to a meal. A Thursday "quick run" for milk that somehow came to a full bag and a receipt I folded before reading.</p>
+  <p>Then the borrowing started. A little from gas. A little from the kids' activity fund. Eventually the credit card started covering the gap between "what we spent" and "what we had," and that card doesn't forget anything.</p>
+  <figure>
+    <img class="img169" src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/fridge-midweek_1798282379957.png" alt="A hand holding open a nearly empty refrigerator in the middle of the week">
+    <figcaption>Wednesday night. Full of "stuff," empty of dinner.</figcaption>
+  </figure>
+  <p>The worst part was the guilt. Marcus never blamed me, but I could feel the tension at the edges of every conversation about money. I started dreading Sundays the way you dread a dentist appointment you know is going to hurt.</p>
+  <p>I wasn't lazy. I wasn't careless. I was tired, and I was doing the same exhausting job from scratch every single week.</p>
+</section>
+
+<!-- FAILED ATTEMPTS -->
+<section id="tried" class="wrap section">
+  <div class="eyebrow">Chapter Two</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">Everything I Tried Before Anything Worked</h2>
+  <p>I want to be clear: I didn't sit around complaining. I tried things. A lot of things. Each one felt promising for about a week.</p>
+  <div style="margin-top:24px;">
+    <div class="row-item">
+      <span class="badge">1</span>
+      <div>
+        <span class="tag">Coupon apps</span>
+        <h3 class="text-[19px] font-bold">Hours of clipping, a cart full of things we didn't need</h3>
+        <p>I'd spend Saturday afternoon loading digital coupons, then buy the brand-name snack because it was "a deal." It was only a deal if we needed it. We usually didn't.</p>
+      </div>
+    </div>
+    <div class="row-item">
+      <span class="badge">2</span>
+      <div>
+        <span class="tag">Free meal plans from blogs</span>
+        <h3 class="text-[19px] font-bold">Written for someone else's family</h3>
+        <p>Beautiful printables, full of ingredients I'd use once and never again. My middle kid won't eat anything "with sauce touching it." The plans never knew that.</p>
+      </div>
+    </div>
+    <div class="row-item">
+      <span class="badge">3</span>
+      <div>
+        <span class="tag">Cash envelopes</span>
+        <h3 class="text-[19px] font-bold">Great until the first emergency pizza night</h3>
+        <p>The envelope worked for a couple of weeks. Then a long day, a sick kid, a "just this once," and the system was gone. Envelopes limit spending. They don't help you plan it.</p>
+      </div>
+    </div>
+    <div class="row-item">
+      <span class="badge">4</span>
+      <div>
+        <span class="tag">Buying in bulk</span>
+        <h3 class="text-[19px] font-bold">A freezer full of good intentions</h3>
+        <p>The warehouse club felt responsible. But a giant upfront trip wiped out the week, and half of what I bought went freezer-burned before anyone ate it.</p>
+      </div>
+    </div>
+    <div class="row-item">
+      <span class="badge">5</span>
+      <div>
+        <span class="tag">My own spreadsheet</span>
+        <h3 class="text-[19px] font-bold">A very organized record of failing</h3>
+        <p>I tracked every receipt, color-coded and all. It told me exactly how much I'd overspent. It just never stopped me from doing it the next week.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:28px;">Looking back, every one of these had the same flaw. They were tips. Tricks. Pieces. None of them gave me a week I could actually <em>run</em>.</p>
+</section>
+
+<!-- LOW POINT -->
+<section id="lowpoint" class="wrap section">
+  <div class="eyebrow">Chapter Three</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">The Night at Self-Checkout</h2>
+  <p>It was a Thursday. I'd stopped "just for a few things" with my seven-year-old, Lila, after school pickup.</p>
+  <p>At the self-checkout, the total came up higher than what was left in our grocery money. I stood there and started quietly putting things back. The good yogurt she likes. A bag of clementines. Lila watched me do it and didn't say a word, which was somehow worse.</p>
+  <p>I held it together until we got to the car. Then I sat in the parking lot with the engine running and cried, the kind of tired crying where you're not even sure what exactly you're crying about.</p>
+  <figure>
+    <img class="img169" src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/parking-lot-car_1798282379957.png" alt="A tired mother sitting alone in her car in a grocery store parking lot at dusk">
+    <figcaption>The parking lot, a few minutes after self-checkout.</figcaption>
+  </figure>
+  <p>That night, I didn't make a new spreadsheet. I just sat with one honest thought.</p>
+  <div class="pullquote">
+    <blockquote>"I wasn't bad with money. I was making the same hundred tiny decisions from scratch every single week, and I was running out of me."</blockquote>
+    <cite>Dana, the night something had to change</cite>
+  </div>
+</section>
+
+<!-- DISCOVERY -->
+<section id="discovery" class="wrap section">
+  <div class="eyebrow">Chapter Four</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">What I'd Been Missing Wasn't Willpower. It Was a System.</h2>
+  <p>A week later I was standing at school pickup next to Renee, a mom I'd chatted with for years. Three kids, similar jobs, similar life. And she never seemed rattled about groceries. Ever.</p>
+  <p>So I just asked her. Half joking. "How are you not losing your mind about food money?"</p>
+  <p>She laughed and pulled a stack of printed pages out of her tote bag, clipped together, covered in pencil and a coffee ring or two. "Honestly? I stopped winging it. Every week I do the same thing, in the same order."</p>
+  <p>It was called <strong>The $125 Grocery Week</strong>. Not an app. Not a blog post. A guided routine she filled in and reused every single week.</p>
+
+  <aside class="mention" data-loupa-ignore>
+    <div class="lbl">Mentioned in this article</div>
+    <div class="nm">The $125 Grocery Week</div>
+    <p>A 30-page guided routine book that turns your weekly grocery shop into a repeatable 7-day cycle.</p>
+    <a class="textlink" href="#offer">Take a closer look
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </aside>
+
+  <p>Flipping through it right there by the bike rack, something clicked. Every "fix" I'd tried gave me advice. This gave me an <em>operating system</em>.</p>
+  <figure>
+    <img class="img169" src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/writing-pages_1798282379957.png" alt="Hands filling in printed planning pages with a pencil at a sunny table">
+    <figcaption>The first Sunday I sat down with my own copy. Pencil, not pen.</figcaption>
+  </figure>
+  <p>I didn't need more tips. I didn't need to be more disciplined. I needed the same simple routine every week, so Sunday stopped being a blank page and started being a checklist.</p>
+</section>
+
+<!-- MECHANISM / ROUTINE -->
+<section id="routine" class="wrap section">
+  <div class="eyebrow">Chapter Five</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">How Our Week Actually Runs Now</h2>
+  <p>The whole thing is built around a 7-day cycle. You go through the same steps every week, and because the steps never change, they get faster and easier each time.</p>
+  <p><strong>First, you pick a budget tier.</strong> There are three: $75, $100 and $125 a week. With three kids, including one growing like a weed, we chose $125. The point isn't a magic number. It's having <em>one</em> number that the rest of the week is built around.</p>
+  <p><strong>Then, before every trip, the pantry audit.</strong> It's a quick checklist you walk through with the cabinets open. This alone ended my cumin collection. You shop for what you're actually missing, not what you forgot you had.</p>
+  <figure>
+    <img class="img169" src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/weekly-cycle-diagram_1798282379957.png" alt="Diagram of the weekly cycle: pick a tier, audit the pantry, plan meals, compare prices, shop">
+    <figcaption>The loop we now repeat every week. Same steps, same order.</figcaption>
+  </figure>
+  <p><strong>Next, the fill-in meal and shopping planner.</strong> You map the week's dinners to what's already in the house, then build the list from there. No more inventing seven meals from nothing at 9 p.m.</p>
+  <p><strong>Finally, the price-comparison worksheets.</strong> Each week you jot down what the things you buy most actually cost at the stores you use. At first it feels small. Over time it quietly turns you into the person who knows exactly where your family's staples cost less.</p>
+  <p>That's it. No app to learn. No subscription box. Just a routine you fill in with a pencil and repeat.</p>
+
+  <div class="features">
+    <div class="feature">
+      <span class="badge">01</span>
+      <span class="tag">Tiers</span>
+      <h3 class="text-[19px] font-bold">One number that fits your family</h3>
+      <p>Choose the weekly tier that matches your household instead of one-size-fits-all advice.</p>
+    </div>
+    <div class="feature">
+      <span class="badge">02</span>
+      <span class="tag">Audit</span>
+      <h3 class="text-[19px] font-bold">Shop only for what's missing</h3>
+      <p>A pre-shop pantry checklist before every trip, so duplicates stop sneaking into the cart.</p>
+    </div>
+    <div class="feature">
+      <span class="badge">03</span>
+      <span class="tag">Track</span>
+      <h3 class="text-[19px] font-bold">Become your own price expert</h3>
+      <p>Built-in comparison pages that make you smarter about your stores week after week.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS TIMELINE -->
+<section id="results" class="wrap section">
+  <div class="eyebrow">Chapter Six</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">Eight Weeks Later: What Actually Changed</h2>
+  <p>I'll be honest with you, because I wish someone had been honest with me. It wasn't instant. But it was steady, and steady was exactly what we'd been missing.</p>
+  <div class="timeline reveal">
+    <div class="tl-step">
+      <span class="badge">1</span>
+      <div>
+        <h3 class="text-[19px] font-bold">Week 1: Clumsy, but eye-opening</h3>
+        <p>The pantry audit took me way longer than it should have, mostly because I kept finding things. Two bags of rice. Three cans of black beans. That cumin.</p>
+        <p>I still went a little over that first week. But for the first time, I knew exactly <em>where</em> and why.</p>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="badge">2</span>
+      <div>
+        <h3 class="text-[19px] font-bold">Week 2: Sunday got shorter</h3>
+        <p>Because I wasn't starting from a blank page, planning went faster. I reused two dinners from week one that the kids actually ate. Nobody complained. Nobody noticed.</p>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="badge">4</span>
+      <div>
+        <h3 class="text-[19px] font-bold">Week 4: Wednesday came, and there was money left</h3>
+        <p>I remember checking the app on a Wednesday and just staring at it. Not because the number was huge. Because it was <em>still there</em>.</p>
+        <p>That Thursday "quick run" didn't happen, because the list had already covered it.</p>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="badge">8</span>
+      <div>
+        <h3 class="text-[19px] font-bold">Week 8: It's just how we do things now</h3>
+        <p>The routine runs almost on autopilot. My price pages tell me which store to hit for our staples. Marcus and I sit down on Sundays with coffee instead of tension.</p>
+        <p>And I turn the phone over without holding my breath.</p>
+      </div>
+    </div>
+  </div>
+  <figure>
+    <img class="img169" src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/family-dinner-table_1798282379957.png" alt="Overhead view of a simple homemade family dinner on a wooden table">
+    <figcaption>Taco Tuesday, planned on Sunday. A small thing that used to feel impossible.</figcaption>
+  </figure>
+  <p>Every family is different, and your weeks won't look exactly like mine. But what changed for us wasn't luck. It was finally having a rhythm we could repeat.</p>
+</section>
+
+<!-- COMPARISON -->
+<section class="wrap section">
+  <div class="eyebrow">Side by side</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">My Old Week vs. My Week Now</h2>
+  <div class="tablewrap">
+    <table class="compare">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">Winging it</th><th scope="col" class="win">With the weekly routine</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sunday night</td>
+          <td><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Dread and a blank page</div></td>
+          <td class="win"><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>A familiar checklist</div></td>
+        </tr>
+        <tr>
+          <td>Meal planning</td>
+          <td><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Reinvented every week</div></td>
+          <td class="win"><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Filled in, then reused</div></td>
+        </tr>
+        <tr>
+          <td>The pantry</td>
+          <td><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Duplicates and mystery cans</div></td>
+          <td class="win"><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Audited before every trip</div></td>
+        </tr>
+        <tr>
+          <td>Store prices</td>
+          <td><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Guesswork</div></td>
+          <td class="win"><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tracked on my own pages</div></td>
+        </tr>
+        <tr>
+          <td>Money talks</td>
+          <td><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tense and avoided</div></td>
+          <td class="win"><div class="cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0974F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>A Sunday coffee habit</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- READER VOICES -->
+<section class="wrap section">
+  <div class="eyebrow">From other parents</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">"I Thought It Was Just Me"</h2>
+  <p>After I shared a little of this story with a parents' group, a few people who use the same routine wrote back. Here's what they said, in their words.</p>
+  <div class="voices">
+    <div class="voice">
+      <q>I'm on the $100 tier with two boys and a teenager who eats like a linebacker. Week one I almost quit because the pantry audit felt like homework. By week three it was a ten-minute thing while the coffee brewed.</q>
+      <div class="who"><span class="avatar-sm"><img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/voice-keisha_1798282379957.jpg" alt="Keisha R."></span><div><strong>Keisha R.</strong><span>3 weeks ago</span></div></div>
+    </div>
+    <div class="voice">
+      <q>The price pages are my favorite part. I didn't realize the store across town was cheaper on the stuff we buy most until I'd written it down for a few weeks in a row.</q>
+      <div class="who"><span class="avatar-sm"><img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/voice-tom_1798282379957.jpg" alt="Tom B."></span><div><strong>Tom B.</strong><span>1 month ago</span></div></div>
+    </div>
+    <div class="voice">
+      <q>I'll be honest, I wish it leaned a little more vegetarian. But the planner works with whatever your family actually eats, so I just fill in our own dinners and it does its job.</q>
+      <div class="who"><span class="avatar-sm"><img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/voice-priya_1798282379957.jpg" alt="Priya S."></span><div><strong>Priya S.</strong><span>2 weeks ago</span></div></div>
+    </div>
+    <div class="voice">
+      <q>Payday used to mean an argument in our house. Now my husband and I sit down Sunday morning with the planner and actually agree on the week. That alone was worth it to me.</q>
+      <div class="who"><span class="avatar-sm"><img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/voice-jess_1798282379957.jpg" alt="Jess M."></span><div><strong>Jess M.</strong><span>5 weeks ago</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCT -->
+<section id="offer" class="wide section">
+  <div class="offer reveal">
+    <div>
+      <img class="img11" src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/calm-diary-ad/product-sheets_1798282379957.png" alt="The $125 Grocery Week shown as printed paper sheets on a kitchen table">
+    </div>
+    <div>
+      <div class="eyebrow">Featured in this article</div>
+      <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">The $125 Grocery Week</h2>
+      <div class="stars">
+        <span class="s" aria-label="5 out of 5 stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#A0974F" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#A0974F" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#A0974F" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#A0974F" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#A0974F" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></svg>
+        </span>
+        <span>Loved by parents who plan weekly</span>
+      </div>
+      <ul class="benefits">
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>A weekly number that holds</strong><span>Pick a $75, $100 or $125 tier and build every week around it.</span></div></li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>No more blank-page Sundays</strong><span>A fill-in meal and shopping planner you reuse every cycle.</span></div></li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Smarter at every store</strong><span>Pantry audits and price-comparison pages that sharpen over time.</span></div></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Guided routine book</span>
+        <span class="chip">30 pages</span>
+        <span class="chip">7-day weekly cycle</span>
+      </div>
+      <a class="btn btn-full" href="#loupa-buy">See the Workbook
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <p class="note">You'll find the price and all the details on the product page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="wrap section">
+  <div class="eyebrow">Questions parents ask</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">Before You Decide</h2>
+  <div class="faq" data-loupa-ignore>
+    <details>
+      <summary>We have picky eaters. Will this work for our family?
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="ans">Yes, because the planner isn't a fixed menu. You fill in the dinners your family actually eats. The routine organizes your choices instead of replacing them, so the "no sauce touching" kid is covered.</div>
+    </details>
+    <details>
+      <summary>How much time does it take each week?
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="ans">The first week or two take longer while you learn the steps and get to know your pantry. After that, most of the work is repeating what you already filled in, so Sunday planning tends to get noticeably shorter.</div>
+    </details>
+    <details>
+      <summary>How do I know which budget tier to choose?
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="ans">There are three weekly tiers: $75, $100 and $125. Pick the one that fits your household size and what's realistic right now. The steps stay the same at every tier, so you can move up or down later without starting over.</div>
+    </details>
+    <details>
+      <summary>Do I need a certain store, app, or coupons?
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="ans">No. It's a printed routine you fill in with a pencil, and it works with whichever stores you already shop at. The price-comparison pages are built around your own stores and your own staples.</div>
+    </details>
+    <details>
+      <summary>What happens if I go over one week?
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="ans">It happens, it happened to me in week one. Because the cycle repeats every seven days, one off week isn't a failure. You simply see where it slipped, adjust next week's plan, and keep going.</div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<!-- FINAL CTA -->
+<section class="banner">
+  <div class="eyebrow" style="justify-content:center;">A calmer Sunday</div>
+  <h2 class="text-[26px] md:text-[34px] font-bold leading-tight">Feed Your Family on a Set Weekly Number, Without the Midweek Scramble</h2>
+  <p>No more blank pages, no more Thursday "quick runs," no more holding your breath before you check the app. Just one steady routine you repeat every week.</p>
+  <div data-loupa-ignore>
+    <a class="btn btn-white btn-cta" href="#offer">See the Workbook
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap" style="padding:0;">
+    <p style="color:#000;font-weight:600;">Calm Diary &middot; The $125 Grocery Week</p>
+    <p>This is a sponsored article. The story reflects one family's personal experience, and reader comments reflect individual experiences. Results vary from household to household depending on family size, location and shopping habits.</p>
+    <p>This content is for general information only and is not financial advice. If you are dealing with debt or financial hardship, consider speaking with a qualified financial counselor.</p>
+    <p>&copy; 2026 Calm Diary. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div data-loupa-sticky-bar data-loupa-ignore>
+  <div class="sticky-inner">
+    <div class="sticky-text">
+      <div class="sticky-name">The $125 Grocery Week</div>
+      <div class="sticky-line">A calm, repeatable weekly grocery routine</div>
+    </div>
+    <a class="btn" href="#offer">See the Workbook
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:0.15});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+<script data-loupa-contrast>(function(){
+var H="#000000",W="#FFFFFF",T=0.4;
+function p(v){var m=v&&v.match(/rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?/);return m?{c:[+m[1],+m[2],+m[3]],a:m[4]===undefined?1:+m[4]}:null}
+function h(x){x=x.replace('#','');return[0,2,4].map(function(i){return parseInt(x.substr(i,2),16)})}
+function lu(c){return c.map(function(x){x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4)}).reduce(function(s,x,i){return s+x*[0.2126,0.7152,0.0722][i]},0)}
+function cr(a,b){var x=lu(a),y=lu(b);return(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+function media(el){return /^(IMG|VIDEO|CANVAS|PICTURE|IFRAME)$/.test(el.tagName)||getComputedStyle(el).backgroundImage!=='none'}
+function bgOf(el){for(var n=el;n&&n.nodeType===1;n=n.parentElement){var s=getComputedStyle(n);if(s.backgroundImage!=='none')return null;var b=p(s.backgroundColor);if(b&&b.a>0){return b.a<1?null:{c:b.c,el:n}}}return{c:[255,255,255],el:document.documentElement}}
+function covered(el,bgEl){var r=el.getBoundingClientRect();if(!r.width||!r.height)return true;var x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)return false;var st=document.elementsFromPoint(x,y);for(var i=0;i<st.length;i++){var n=st[i];if(n===bgEl)return false;if(n===el||el.contains(n)||n.contains(el))continue;if(media(n))return true;var b=p(getComputedStyle(n).backgroundColor);if(b&&b.a>0)return true}return false}
+function run(){var all=document.body?document.body.querySelectorAll('*'):[];for(var i=0;i<all.length;i++){var el=all[i];if(el.closest('svg,script,style,noscript,#loupa-consent-root'))continue;var t=false;for(var k=el.firstChild;k;k=k.nextSibling)if(k.nodeType===3&&k.nodeValue.trim()){t=true;break}if(!t)continue;var s=getComputedStyle(el),f=p(s.color);if(!f||f.a<1)continue;var bg=bgOf(el);if(!bg||covered(el,bg.el))continue;var fs=parseFloat(s.fontSize)||16,big=fs>=24||(fs>=18.66&&+s.fontWeight>=700),min=big?3:4.5,dark=lu(bg.c)<T,fl=lu(f.c)>=T,ok=cr(f.c,bg.c)>=min;
+if(dark?(fl&&(ok||cr(f.c,bg.c)>=3)):(!fl&&ok))continue;var to=dark?W:H;el.style.setProperty('color',to,'important');el.setAttribute('data-loupa-contrast-fixed','1')}}
+function go(){try{run()}catch(e){}}
+if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,1500);
+})();</script>
+<!-- LOUPA_EDITORIAL_RUNTIME_START -->
+<script data-loupa-editorial>
+(function(){
+  var SITE="fe06e7d3-3969-4694-ae53-ac78ad7cf3e3";
+  var ENDPOINT="https://nyrslifytgbluamxpqzq.supabase.co/functions/v1/track-website-event";
+  var DESTINATION="";
+  var KEY='loupa_vid';
+  function uid(){try{return crypto.randomUUID()}catch(e){return 'v-'+Math.random().toString(36).slice(2)+Date.now().toString(36)}}
+  function id(storage,key){try{var v=storage.getItem(key);if(!v){v=uid();storage.setItem(key,v)}return v}catch(e){return uid()}}
+  var vid=id(localStorage,KEY),sid=id(sessionStorage,KEY+'_s');
+  function send(event){
+    var body=JSON.stringify({website_id:SITE,event:event,visitor_id:vid,session_id:sid,path:location.pathname+location.search,referrer:document.referrer||null});
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,new Blob([body],{type:'text/plain;charset=UTF-8'})))return}catch(e){}
+    try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:body,keepalive:true})}catch(e){}
+  }
+  function start(){send('page_view')}
+  if(window.LoupaConsent)window.LoupaConsent.on('analytics',start);else start();
+  document.addEventListener('click',function(ev){
+    var el=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!el)return;
+    if(el.closest('#loupa-cc,#loupa-cc-overlay,footer,[data-loupa-ignore]'))return;
+    var href=(el.getAttribute('href')||'').trim();
+    if(href!=='#loupa-buy')return;
+    ev.preventDefault();
+    if(!DESTINATION)return;
+    send('product_click');
+    window.location.assign(DESTINATION);
+  },true);
+})();
+</script>
+<!-- LOUPA_EDITORIAL_RUNTIME_END -->
+<footer data-loupa-cc-footer style="text-align:center;padding:16px;font-size:13px"><button type="button" data-loupa-cookie-settings>Cookie Settings</button></footer></body>
+</html>
